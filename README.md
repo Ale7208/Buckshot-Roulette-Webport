@@ -2,11 +2,9 @@
 
 > A browser-based version of Buckshot Roulette that runs through a modern web browser.
 
-## Play Online
+## Deployment
 
-The hosted version will be available here after deployment:
-
-**https://buckshot-roulette-webport.pages.dev**
+Cloudflare Pages deployment has not been configured yet.
 
 ## About This Repository
 

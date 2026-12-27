@@ -2,7 +2,6 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<base href="https://rawcdn.githack.com/Stratus-Games/Buckshot-NEWEST-Port/V1.14/">
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Buckshot Roulette</title>
@@ -94,8 +93,8 @@ body {
 	z-index: 1;
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="GlitchesBuckshot-W-MPsupport.icon.png" />
-		<link rel="apple-touch-icon" href="GlitchesBuckshot-W-MPsupport.apple-touch-icon.png"/>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="BR-MPsupport.icon.png" />
+		<link rel="apple-touch-icon" href="BR-MPsupport.apple-touch-icon.png"/>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -108,15 +107,15 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="GlitchesBuckshot-W-MPsupport.png" alt="">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="BR-MPsupport.png" alt="">
 			<progress id="status-progress" value="0" max="39"></progress>
 			<div id="status-notice">Preparing low-memory storage pipelines...</div>
 		</div>
 
 		<!-- Low-RAM Pipeline Architecture Layer -->
 		<script>
-			const WASM_FILE = 'GlitchesBuckshot-W-MPsupport.wasm';
-			const PCK_FILE = 'GlitchesBuckshot-W-MPsupport.pck';
+			const WASM_FILE = 'BR-MPsupport.wasm';
+			const PCK_FILE = 'BR-MPsupport.pck';
 			const TOTAL_CHUNKS = 39; // 2 WASM segments + 37 PCK parts
 
 			// Setup an isolated IndexedDB architecture for individual atomic chunks
@@ -293,7 +292,7 @@ body {
 					setupStreamingFetchInterceptor(db);
 
 					// Load engine framework definitions now that the network sandbox is fully ready
-					await injectEngineRuntimeScript('GlitchesBuckshot-W-MPsupport.js');
+					await injectEngineRuntimeScript('BR-MPsupport.js');
 
 					// Pass program parameters over to original engine bootstrap context
 					launchGodotEngine();
@@ -306,7 +305,7 @@ body {
 
 			// Isolated loader implementation encapsulating original Godot execution structures
 			function launchGodotEngine() {
-				const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"GlitchesBuckshot-W-MPsupport","experimentalVK":false,"fileSizes":{"GlitchesBuckshot-W-MPsupport.pck":722243872,"GlitchesBuckshot-W-MPsupport.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+				const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"BR-MPsupport","experimentalVK":false,"fileSizes":{"BR-MPsupport.pck":722243872,"BR-MPsupport.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 				const GODOT_THREADS_ENABLED = false;
 
 				const engine = new Engine(GODOT_CONFIG);

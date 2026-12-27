@@ -93,8 +93,8 @@ body {
 	z-index: 1;
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="BR-MPsupport.icon.png" />
-		<link rel="apple-touch-icon" href="BR-MPsupport.apple-touch-icon.png"/>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="assets/BR-MPsupport.icon.png" />
+		<link rel="apple-touch-icon" href="assets/BR-MPsupport.apple-touch-icon.png"/>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -107,13 +107,14 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="BR-MPsupport.png" alt="">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="assets/BR-MPsupport.png" alt="">
 			<progress id="status-progress" value="0" max="39"></progress>
 			<div id="status-notice">Preparing low-memory storage pipelines...</div>
 		</div>
 
 		<!-- Low-RAM Pipeline Architecture Layer -->
 		<script>
+			const ASSET_DIR = 'assets/';
 			const WASM_FILE = 'BR-MPsupport.wasm';
 			const PCK_FILE = 'BR-MPsupport.pck';
 			const TOTAL_CHUNKS = 39; // 2 WASM segments + 37 PCK parts
@@ -176,7 +177,7 @@ body {
 					const exists = await hasChunk(db, key);
 					if (!exists) {
 						statusNotice.textContent = `Downloading Core Binaries: Part ${i}/2...`;
-						const res = await fetch(`${WASM_FILE}.part${i}`);
+						const res = await fetch(`${ASSET_DIR}${WASM_FILE}.part${i}`);
 						if (!res.ok) throw new Error(`Network block failure fetching ${WASM_FILE}.part${i}`);
 						const buffer = await res.arrayBuffer();
 						await saveChunk(db, key, buffer);
@@ -193,7 +194,7 @@ body {
 					const exists = await hasChunk(db, key);
 					if (!exists) {
 						statusNotice.textContent = `Downloading Package Data: Chunk ${pad}/37...`;
-						const res = await fetch(`${PCK_FILE}.part${pad}`);
+						const res = await fetch(`${ASSET_DIR}${PCK_FILE}.part${pad}`);
 						if (!res.ok) throw new Error(`Network block failure fetching ${PCK_FILE}.part${pad}`);
 						const buffer = await res.arrayBuffer();
 						await saveChunk(db, key, buffer);
@@ -292,7 +293,7 @@ body {
 					setupStreamingFetchInterceptor(db);
 
 					// Load engine framework definitions now that the network sandbox is fully ready
-					await injectEngineRuntimeScript('BR-MPsupport.js');
+					await injectEngineRuntimeScript(`${ASSET_DIR}BR-MPsupport.js`);
 
 					// Pass program parameters over to original engine bootstrap context
 					launchGodotEngine();

@@ -550,22 +550,33 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 				return {};
 			},
 			'locateFile': function (path) {
-				if (!path.startsWith('godot.')) {
-					return path;
-				} else if (path.endsWith('.audio.worklet.js')) {
-					return `${loadPath}.audio.worklet.js`;
-				} else if (path.endsWith('.audio.position.worklet.js')) {
-					return `${loadPath}.audio.position.worklet.js`;
-				} else if (path.endsWith('.js')) {
-					return `${loadPath}.js`;
-				} else if (path in gdext) {
-					return path;
-				} else if (path.endsWith('.side.wasm')) {
-					return `${loadPath}.side.wasm`;
-				} else if (path.endsWith('.wasm')) {
-					return `${loadPath}.wasm`;
+				// Keep GDExtension paths as configured; resolve generated runtime assets
+				// from assets/ so no engine resource is requested from the repository root.
+				if (path in gdext) {
+					return path.startsWith('assets/') ? path : `assets/${path}`;
 				}
-				return path;
+				if (/^(?:[a-z]+:)?\/\//i.test(path) || path.startsWith('/')) {
+					return path;
+				}
+				if (path.startsWith('assets/')) {
+					return path;
+				}
+				if (path.endsWith('.audio.worklet.js')) {
+					return `assets/${loadPath}.audio.worklet.js`;
+				}
+				if (path.endsWith('.audio.position.worklet.js')) {
+					return `assets/${loadPath}.audio.position.worklet.js`;
+				}
+				if (path.endsWith('.js')) {
+					return `assets/${loadPath}.js`;
+				}
+				if (path.endsWith('.side.wasm')) {
+					return `assets/${loadPath}.side.wasm`;
+				}
+				if (path.endsWith('.wasm')) {
+					return `assets/${loadPath}.wasm`;
+				}
+				return `assets/${path}`;
 			},
 		};
 	};
